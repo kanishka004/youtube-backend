@@ -15,12 +15,10 @@ import path from "path";
 
 dotenv.config();
 const app = express();
-app.use(
-  cors({
-    origin: "*",
-    credentials: true
-  })
-);
+app.use(cors({
+  origin: "https://deluxe-peony-6a02eb.netlify.app/",
+  credentials: true,
+}));
 app.use(express.json({ limit: "30mb", extended: true }));
 app.use(express.urlencoded({ limit: "30mb", extended: true }));
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
